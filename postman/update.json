@@ -1,0 +1,56 @@
+{
+  "code": "RULE_EXAMPLE_001",
+  "name": "Ejemplo: Cliente con Morosidad y Rol Específico",
+  "description": "Regla de ejemplo que valida morosidad para roles específicos",
+  "systemId": 1,
+  "actionId": 1,
+  "priority": 100,
+  "isActive": true,
+  "validFrom": null,
+  "validUntil": null,
+  "preconditions": [
+    {
+      "conditionType": "ROLE",
+      "fieldName": "roles",
+      "operator": "IN",
+      "fieldValue": "[Agencia, Agencia_administrativo]",
+      "logicalOperator": "AND",
+      "orderIndex": 0
+    }
+  ],
+  "conditions": [
+    {
+      "parentConditionId": null,
+      "conditionGroup": null,
+      "fieldName": "status",
+      "fieldType": "NUMBER",
+      "operator": "EQUALS",
+      "fieldValue": "0",
+      "fieldValueEnd": null,
+      "logicalOperator": "OR",
+      "nestingLevel": 0,
+      "orderIndex": 0
+    },
+    {
+      "parentConditionId": null,
+      "conditionGroup": null,
+      "fieldName": "morosidad",
+      "fieldType": "NUMBER",
+      "operator": "EQUALS",
+      "fieldValue": "7",
+      "fieldValueEnd": null,
+      "logicalOperator": "AND",
+      "nestingLevel": 0,
+      "orderIndex": 1
+    }
+  ],
+  "ruleActions": [
+    {
+      "actionType": "SHOW_MESSAGE",
+      "messageId": 1,
+      "actionData": null,
+      "orderIndex": 0,
+      "isBlocking": false
+    }
+  ]
+}
